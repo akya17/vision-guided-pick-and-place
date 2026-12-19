@@ -1,0 +1,17 @@
+[project]
+name = "vision-guided-pick-and-place"
+version = "1.0.0"
+description = "Pick-and-place with a simulated Franka Emika Panda using only its wrist-mounted RGB-D camera"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["pickplace", "pickplace.agent", "pickplace.simulation"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
